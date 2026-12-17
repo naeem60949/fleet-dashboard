@@ -477,6 +477,7 @@ tbody tr:hover{background:#f4faf9}
 .rbase{display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:10px 14px;border:1px solid #cfe5e2;border-radius:12px;background:linear-gradient(135deg,#f3fbfa,#f7fafc);color:#27495d;font-size:12px}
 .rbase svg{flex:none;color:var(--c-W)}
 .rbase b{font-weight:800;color:var(--brand)}
+.cols2{column-count:2;column-gap:36px}.cols2>*{break-inside:avoid}@media(max-width:860px){.cols2{column-count:1}}
 </style>
 
 </head><body>
@@ -544,7 +545,7 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  st:{'WORKING':'Working','BREAKDOWN':'Breakdown','UNDER APPROVAL FOR SALE':'Under approval for sale','READY':'Ready','STANDBY':'Standby','IDLE':'Idle','ACCIDENT':'Accident','INCIDENT':'Incident','STOLEN':'Stolen'},
  kTotal:'Total units',kWork:'Working',kBd:'Breakdown',kOper:'Operational rate',kOperS:'Working + Standby + Ready ÷ total units',kSale:'Under approval for sale',kAge:'Average age',yrs:'years',ofTotal:'{p} of units',
  cMix:'Status mix',cMixH:'Share of units by current status',cArea:'Units by area',cAreaH:'Sorted by number of units. Hover a bar for the status split.',cSector:'Units by sector',cProj:'Largest projects and departments',cProjH:'Top 10 by number of units',
- cType:'Equipment types',cTypeH:'Top 15 by number of units',cMan:'Manufacturers',cManH:'Top 12 by number of units. Blank manufacturers are left out.',cYear:'Year of manufacture',cYearH:'Units by year made. Units without a recorded year are left out.',cMove:'Last movement by month',cMoveH:'Units by month of their last recorded movement, last 12 months',
+ cType:'Equipment types',cTypeH:'All {n} types, by number of units',cMan:'Manufacturers',cManH:'Top 12 by number of units. Blank manufacturers are left out.',cYear:'Year of manufacture',cYearH:'Units by year made. Units without a recorded year are left out.',cMove:'Last movement by month',cMoveH:'Units by month of their last recorded movement, last 12 months',
  cBdArea:'Breakdowns by area',cBdAreaH:'Number of units in breakdown and share of the area’s units',cBdType:'Breakdowns by equipment type',cBdRate:'Highest breakdown rate',cBdRateH:'Equipment types with 30 or more units',cAttn:'Units needing attention',cAttnH:'Breakdown, accident, incident and stolen units, longest since last movement first',
  head:{code:'Code',type:'Type',area:'Area',proj:'Project / department',units:'Units',work:'Working',bd:'Breakdown',rate:'Breakdown rate',make:'Make / model',year:'Year',last:'Last movement',since:'Days since',status:'Status',plate:'Plate',cap:'Capacity',sector:'Sector'},
  search:'Search code, type, project, plate or model',more:'Show more',none:'No units match these filters.',showN:'Showing {a} of {b}',
@@ -578,7 +579,7 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  st:{'WORKING':'تعمل','BREAKDOWN':'عطل','UNDER APPROVAL FOR SALE':'قيد الموافقة للبيع','READY':'جاهزة','STANDBY':'احتياط','IDLE':'متوقفة','ACCIDENT':'حادث','INCIDENT':'واقعة','STOLEN':'مسروقة'},
  kTotal:'إجمالي المعدات',kWork:'تعمل',kBd:'أعطال',kOper:'نسبة التشغيل',kOperS:'تعمل + احتياط + جاهزة ÷ إجمالي المعدات',kSale:'قيد الموافقة للبيع',kAge:'متوسط العمر',yrs:'سنة',ofTotal:'{p} من المعدات',
  cMix:'توزيع الحالات',cMixH:'نسبة المعدات حسب الحالة الحالية',cArea:'المعدات حسب المنطقة',cAreaH:'مرتبة حسب عدد المعدات. مرّر المؤشر على الشريط لعرض توزيع الحالات.',cSector:'المعدات حسب القطاع',cProj:'أكبر المشاريع والإدارات',cProjH:'أعلى 10 حسب عدد المعدات',
- cType:'أنواع المعدات',cTypeH:'أعلى 15 حسب عدد المعدات',cMan:'الشركات المصنعة',cManH:'أعلى 12 حسب عدد المعدات. تم استبعاد الشركات غير المسجلة.',cYear:'سنة الصنع',cYearH:'المعدات حسب سنة الصنع. تم استبعاد المعدات التي لا تحمل سنة مسجلة.',cMove:'آخر حركة حسب الشهر',cMoveH:'المعدات حسب شهر آخر حركة مسجلة، آخر 12 شهراً',
+ cType:'أنواع المعدات',cTypeH:'جميع الأنواع ({n}) حسب عدد المعدات',cMan:'الشركات المصنعة',cManH:'أعلى 12 حسب عدد المعدات. تم استبعاد الشركات غير المسجلة.',cYear:'سنة الصنع',cYearH:'المعدات حسب سنة الصنع. تم استبعاد المعدات التي لا تحمل سنة مسجلة.',cMove:'آخر حركة حسب الشهر',cMoveH:'المعدات حسب شهر آخر حركة مسجلة، آخر 12 شهراً',
  cBdArea:'الأعطال حسب المنطقة',cBdAreaH:'عدد المعدات المعطلة ونسبتها من معدات المنطقة',cBdType:'الأعطال حسب نوع المعدة',cBdRate:'أعلى نسبة أعطال',cBdRateH:'أنواع المعدات التي تضم 30 معدة أو أكثر',cAttn:'معدات تحتاج متابعة',cAttnH:'معدات معطلة أو متعرضة لحادث أو واقعة أو مسروقة، الأطول مدة منذ آخر حركة أولاً',
  head:{code:'الكود',type:'النوع',area:'المنطقة',proj:'المشروع / الإدارة',units:'العدد',work:'تعمل',bd:'أعطال',rate:'نسبة الأعطال',make:'الشركة / الموديل',year:'السنة',last:'آخر حركة',since:'أيام منذ',status:'الحالة',plate:'اللوحة',cap:'السعة',sector:'القطاع'},
  search:'ابحث بالكود أو النوع أو المشروع أو اللوحة أو الموديل',more:'عرض المزيد',none:'لا توجد معدات مطابقة لهذه الفلاتر.',showN:'عرض {a} من {b}',
@@ -794,7 +795,7 @@ function bdFilters(){
     '<button class="btn" id="bReset" type="button">'+esc(t('reset'))+'</button><div class="fcount" id="fcount"></div>';
 }
 function viewFleet(){
-  var s=stat(),types=agg(S.cur,function(r){return r.type}).sort(byT).slice(0,15);
+  var s=stat(),types=agg(S.cur,function(r){return r.type}).sort(byT);
   var mans=agg(S.cur,function(r){return r.man}).sort(byT).slice(0,12);
   var yrs=[],yd={};s.ages.forEach(function(r){var y=r.year<=2004?2004:r.year;(yd[y]=yd[y]||{})[r.g]=(yd[y][r.g]||0)+1});
   for(var y=2004;y<=YEAR;y++)yrs.push(bucket(yd[y],y===2004?'≤2004':String(y)));
@@ -804,7 +805,7 @@ function viewFleet(){
   var old=s.ages.filter(function(r){return YEAR-r.year>10}).length,noy=S.cur.length-s.ages.length;
   var tiles=tile(t('fAvg'),s.age.toFixed(1),t('yrs'),null,'S')+tile(t('fOld'),fmt(old),t('ofTotal',{p:p1(pct(old,s.ages.length))}),null,'X')+tile(t('fNoYear'),fmt(noy),t('ofTotal',{p:p1(pct(noy,S.cur.length))}),null,'SALE');
   return '<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+tiles+'</div><div class="grid" style="margin-top:14px">'+
-    card('',t('cType'),t('cTypeH'),hbars(types,true))+
+    card('span2',t('cType'),t('cTypeH',{n:types.length}),keys()+'<div class="cols2">'+hbars(types,false)+'</div>')+
     card('',t('cMan'),t('cManH'),hbars(mans,true))+
     card('',t('cYear'),t('cYearH'),keys()+vbars(yrs,t('cYear'),2))+
     card('',t('cMove'),t('cMoveH'),keys()+vbars(mv,t('cMove'),1))+'</div>';
