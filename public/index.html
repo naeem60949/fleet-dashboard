@@ -474,6 +474,9 @@ tbody tr:hover{background:#f4faf9}
 .legend.pl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px}
 .legend.pl .sw{display:inline-block;width:9px;height:9px;border-radius:3px}
 @media(max-width:560px){.prow{grid-template-columns:92px minmax(0,1fr) 46px}}
+.rbase{display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:10px 14px;border:1px solid #cfe5e2;border-radius:12px;background:linear-gradient(135deg,#f3fbfa,#f7fafc);color:#27495d;font-size:12px}
+.rbase svg{flex:none;color:var(--c-W)}
+.rbase b{font-weight:800;color:var(--brand)}
 </style>
 
 </head><body>
@@ -557,7 +560,7 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  noRent:'No rent data has been loaded.',instFile:'Installing only works from the hosted website link (https), not from a file saved on your computer. Open your dashboard link first, then use Install app.',cur:'SAR',rTotal:'Total rent',rUnits:'Rented equipment',rLines:'{a} rental lines',rAvg:'Average rent per unit',rAvgS:'{c} per unit in the period',rUtil:'Utilisation',rUtilS:'Working + overtime hours ÷ all recorded hours',rMaint:'Maintenance downtime',rMaintS:'{h} hours in maintenance',rZero:'Lines with no rent',rZeroS:'{p} of rental lines',
  rMix:'Hours mix',rMixH:'Share of all recorded hours by type',rh:{wh:'Working hours',ot:'Overtime',sb:'Stand-by',nop:'No operator',mt:'Maintenance'},
  rArea:'Rent by area',rAreaH:'Sorted by rent ({c}). Utilisation = working + overtime hours ÷ all hours.',rcArea:'Area',rcRent:'Rent',rcShare:'Share',rcUnits:'Units',rcIdle:'S-By+No-Op',rcMt:'Maintenance',
- rPerf:'Performance by equipment type',rPerfH:'Share of recorded hours per type. The value on the right is utilisation (working + overtime).',rSector:'Rent by sector',rSectorH:'Share of the total rent',rType:'Rent by equipment type',rTypeH:'Top 12 by rent',rProj:'Top projects by rent',rProjH:'Top 10 by rent',rMonth:'Rent by month',rReg:'Rent detail register',searchR:'Search area, project, code or equipment',
+ rBase:'This analysis is based on the rental sheet received for the month of {m}.',rBaseM:'This analysis is based on the rental sheets received for the months of {m}.',rPerf:'Performance by equipment type',rPerfH:'Share of recorded hours per type. The value on the right is utilisation (working + overtime).',rSector:'Rent by sector',rSectorH:'Share of the total rent',rType:'Rent by equipment type',rTypeH:'Top 12 by rent',rProj:'Top projects by rent',rProjH:'Top 10 by rent',rMonth:'Rent by month',rReg:'Rent detail register',searchR:'Search area, project, code or equipment',
  rhead:{area:'Area',sector:'Sector',pcode:'Project code',pname:'Project',code:'Code',ext:'Ext',name:'Equipment',per:'Month',price:'Daily price',wh:'Working h',ot:'Overtime h',sb:'Stand-by h',nop:'No operator h',mt:'Maintenance h',total:'Total'},
  rf:{area:'Area',sector:'Sector',proj:'Project',type:'Equipment type',month:'Month',bill:'Billing'},billT:{bill:'With rent',zero:'No rent'},showingR:'{a} of {b} rental lines',
  footR:'Source: Rent Detail sheet of the Active Equipment List dated {d}. Rent is the Total column as recorded in the sheet (SAR). Utilisation = (working + overtime hours) ÷ all recorded hours.',
@@ -591,7 +594,7 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  noRent:'لم يتم تحميل بيانات الإيجار.',instFile:'التثبيت يعمل فقط من رابط الموقع المستضاف (https) وليس من ملف محفوظ على الجهاز. افتح رابط لوحتك أولاً ثم اضغط تثبيت التطبيق.',cur:'ر.س',rTotal:'إجمالي الإيجار',rUnits:'المعدات المؤجرة',rLines:'{a} سطر إيجار',rAvg:'متوسط الإيجار للمعدة',rAvgS:'{c} للمعدة في الفترة',rUtil:'نسبة التشغيل',rUtilS:'ساعات العمل + الإضافي ÷ كل الساعات المسجلة',rMaint:'التوقف للصيانة',rMaintS:'{h} ساعة صيانة',rZero:'أسطر بدون إيجار',rZeroS:'{p} من أسطر الإيجار',
  rMix:'توزيع الساعات',rMixH:'حصة كل نوع من إجمالي الساعات المسجلة',rh:{wh:'ساعات العمل',ot:'الإضافي',sb:'الانتظار',nop:'بدون مشغل',mt:'الصيانة'},
  rArea:'الإيجار حسب المنطقة',rAreaH:'مرتبة حسب الإيجار ({c}). نسبة التشغيل = ساعات العمل + الإضافي ÷ كل الساعات.',rcArea:'المنطقة',rcRent:'الإيجار',rcShare:'الحصة',rcUnits:'المعدات',rcIdle:'انتظار+بدون مشغل',rcMt:'الصيانة',
- rPerf:'الأداء حسب نوع المعدة',rPerfH:'حصة الساعات المسجلة لكل نوع. القيمة على اليمين هي نسبة التشغيل (العمل + الإضافي).',rSector:'الإيجار حسب القطاع',rSectorH:'الحصة من إجمالي الإيجار',rType:'الإيجار حسب نوع المعدة',rTypeH:'أعلى 12 حسب الإيجار',rProj:'أعلى المشاريع إيجارًا',rProjH:'أعلى 10 حسب الإيجار',rMonth:'الإيجار حسب الشهر',rReg:'سجل تفاصيل الإيجار',searchR:'ابحث بالمنطقة أو المشروع أو الكود أو المعدة',
+ rBase:'يعتمد هذا التحليل على كشف الإيجار المستلم عن شهر {m}.',rBaseM:'يعتمد هذا التحليل على كشوف الإيجار المستلمة عن الأشهر {m}.',rPerf:'الأداء حسب نوع المعدة',rPerfH:'حصة الساعات المسجلة لكل نوع. القيمة على اليمين هي نسبة التشغيل (العمل + الإضافي).',rSector:'الإيجار حسب القطاع',rSectorH:'الحصة من إجمالي الإيجار',rType:'الإيجار حسب نوع المعدة',rTypeH:'أعلى 12 حسب الإيجار',rProj:'أعلى المشاريع إيجارًا',rProjH:'أعلى 10 حسب الإيجار',rMonth:'الإيجار حسب الشهر',rReg:'سجل تفاصيل الإيجار',searchR:'ابحث بالمنطقة أو المشروع أو الكود أو المعدة',
  rhead:{area:'المنطقة',sector:'القطاع',pcode:'كود المشروع',pname:'المشروع',code:'الكود',ext:'الامتداد',name:'المعدة',per:'الشهر',price:'السعر اليومي',wh:'ساعات العمل',ot:'ساعات إضافية',sb:'ساعات انتظار',nop:'بدون مشغل',mt:'ساعات صيانة',total:'الإجمالي'},
  rf:{area:'المنطقة',sector:'القطاع',proj:'المشروع',type:'نوع المعدة',month:'الشهر',bill:'الفوترة'},billT:{bill:'بإيجار',zero:'بدون إيجار'},showingR:'{a} من {b} سطر إيجار',
  footR:'المصدر: ورقة Rent Detail في قائمة المعدات النشطة بتاريخ {d}. الإيجار هو عمود الإجمالي كما هو مسجل في الورقة (ريال). نسبة التشغيل = (ساعات العمل + الإضافي) ÷ كل الساعات المسجلة.',
@@ -882,7 +885,10 @@ function viewRent(){
   var c7=pl.length>1?card('span2',t('rMonth'),'',rank(function(r){return r.per},function(r){return monthLab(r.per)},24)):'';
   var c2=card('span2',t('rMix'),t('rMixH'),mix+leg);
   var c8='<section class="card sec span2"><h2>'+esc(t('rReg'))+'</h2><p class="hint">'+esc(t('sRegH'))+'</p><div class="tools"><input id="rq" type="search" placeholder="'+esc(t('searchR'))+'" value="'+esc(S.rq)+'" aria-label="'+esc(t('searchR'))+'"><button class="btn" id="rCsv" type="button">'+esc(t('csv'))+'</button></div><div id="rtbl"></div></section>';
-  return tiles+'<div class="grid" style="margin-top:14px">'+c2+c3+c4+c5+c6+c7+c8+'</div>';
+  var ap={};S.rent.forEach(function(r){ap[r.per]=1});var al=Object.keys(ap).map(Number).sort(function(a,b){return a-b});
+  var mTxt=al.length===1?monthLab(al[0]):al.map(function(q){return monthLab(q)}).join(', ');
+  var base='<div class="rbase" role="note"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v.01M12 11v5M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg><span>'+esc(t(al.length>1?'rBaseM':'rBase',{m:mTxt})).replace(esc(mTxt),'<b>'+esc(mTxt)+'</b>')+'</span></div>';
+  return base+tiles+'<div class="grid" style="margin-top:14px">'+c2+c3+c4+c5+c6+c7+c8+'</div>';
 }
 function drawRentTable(){
   var box=$('#rtbl');if(!box)return;
