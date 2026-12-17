@@ -194,6 +194,8 @@ tbody tr:hover{background:var(--hover)}
 .btiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:560px){.btiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tiles.t3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .divd{border-top:1px solid var(--line);margin:16px 0 4px}
 .btile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 18px;box-shadow:0 1px 0 var(--ring)}
@@ -275,6 +277,193 @@ th.n{text-align:end}th.n button{text-align:end}
 /* header extras for this page (login / import / install buttons use the same pill style) */
 .top .actions{align-items:center}
 @media(max-width:560px){.top .brand{flex-direction:column;align-items:flex-start;gap:12px}.top .actions{width:100%}.top .btn{flex:1 1 auto;text-align:center}}
+/* ---- modern visual refresh (from SAPAC-Fleet-Modern-Top-Strips) ---- */
+/* SAPAC Fleet — modern visual refresh; presentation only, existing logic untouched */
+:root{
+ --bg:#f4f7f9;--surface:#fff;--ink:#172b3d;--muted:#718294;--line:#e5ebf0;
+ --brand:#173b55;--brand-ink:#fff;--c-W:#159487;--c-B:#d95e5a;--c-X:#d79b3e;
+ --field:#fbfcfd;--track:#edf2f5;--thead:#f2f6f8;--thead-ink:#5d7181;
+ --hover:#f5faf9;--ring:rgba(20,52,74,.07);
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(21,148,135,.055),transparent 32rem),
+  linear-gradient(180deg,#f7f9fb 0%,#f1f5f7 100%);
+ color:var(--ink);font-size:14px;line-height:1.55;
+}
+.wrap{max-width:1680px;gap:18px;padding:24px 0 48px}
+.card,.tile,.btile,.sec{
+ border:1px solid rgba(218,228,235,.95);
+ box-shadow:0 2px 5px rgba(23,51,72,.025),0 12px 30px rgba(23,51,72,.045);
+}
+.card{border-radius:17px}
+.top{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(112deg,#fff 0%,#f5fafb 62%,#edf7f6 100%);
+ border:1px solid #dce8eb;border-radius:20px;padding:22px 26px;
+ box-shadow:0 10px 30px rgba(23,59,85,.07);
+}
+.top::before{height:5px;opacity:.95}
+.top::after{
+ content:"";position:absolute;z-index:-1;width:330px;height:330px;
+ inset-inline-end:-110px;top:-190px;border-radius:50%;
+ background:radial-gradient(circle,rgba(21,148,135,.11),rgba(21,148,135,0) 70%);
+ pointer-events:none;
+}
+.brand{gap:18px}
+.logo{border:1px solid #e2e9ed;border-radius:13px;padding:9px 14px;box-shadow:0 4px 12px rgba(23,51,72,.045)}
+.logo img{height:48px}
+.top h1{font-size:29px;letter-spacing:-.7px;font-weight:800}
+.top .sub{font-size:12px;color:#718294;letter-spacing:.1px}
+.top .btn{
+ border:1px solid #dce5e9;background:rgba(255,255,255,.88);
+ border-radius:10px;padding:10px 15px;font-size:12px;font-weight:700;
+ box-shadow:0 2px 5px rgba(23,51,72,.025);
+ transition:all .18s ease;
+}
+.top .btn:hover{transform:translateY(-2px);border-color:#8fc9c1;box-shadow:0 7px 16px rgba(21,148,135,.10)}
+.top .btn.primary{background:linear-gradient(135deg,#173b55,#245b70);border-color:#173b55;box-shadow:0 5px 12px rgba(23,59,85,.16)}
+.top .btn.primary:hover{background:linear-gradient(135deg,#12334b,#1d5264)}
+.live{padding:4px 11px;border-radius:20px;font-size:10px;letter-spacing:.15px}
+.filters{
+ background:rgba(255,255,255,.94);padding:16px 18px;border-radius:16px;
+ box-shadow:0 5px 20px rgba(23,51,72,.035);
+}
+.fld{gap:6px}
+.fld label{font-size:10px;letter-spacing:.8px;color:#738596}
+.fld select,.tools input{
+ min-height:40px;border:1px solid #dfe7ec;border-radius:10px;background:#fbfcfd;
+ padding:9px 12px;font-size:12px;transition:border-color .15s,box-shadow .15s;
+}
+.fld select:focus,.tools input:focus,.sheet input:focus{
+ outline:none;border-color:#65b8ae;box-shadow:0 0 0 3px rgba(21,148,135,.10)
+}
+.fcount{font-size:11px}
+.tabs{
+ gap:7px;border:0;padding:5px;background:#eaf0f3;border-radius:13px;
+ width:max-content;max-width:100%;overflow-x:auto;margin:1px 0 0;
+}
+.tab{
+ border:0!important;border-radius:9px;margin:0;padding:10px 17px;
+ color:#687b8b;font-size:12px;font-weight:700;transition:all .16s ease;
+}
+.tab:hover{color:var(--brand);background:rgba(255,255,255,.55)}
+.tab[aria-selected="true"]{
+ color:#fff;background:linear-gradient(135deg,#173b55,#236477);
+ box-shadow:0 3px 9px rgba(23,59,85,.18);
+}
+.tiles{gap:14px}
+.tile{
+ position:relative;overflow:hidden;min-height:112px;padding:17px 18px;
+ border:1px solid #e1e9ee;border-inline-start:0;border-radius:16px;
+ background:linear-gradient(145deg,#fff 0%,#fbfdfe 100%);
+ box-shadow:0 3px 8px rgba(23,51,72,.025),0 9px 20px rgba(23,51,72,.035);
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.tile::before{
+ content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;
+ background:var(--a,var(--axis));border-radius:0 4px 4px 0;
+}
+.tile::after{
+ content:"";position:absolute;width:92px;height:92px;border-radius:50%;
+ inset-inline-end:-38px;bottom:-48px;background:var(--a,var(--axis));opacity:.055;
+}
+.tile:hover{
+ transform:translateY(-3px);border-color:#d4e3e8;
+ box-shadow:0 8px 18px rgba(23,51,72,.055),0 15px 28px rgba(23,51,72,.045);
+}
+.tile .l{font-size:10px;letter-spacing:.75px;color:#718294;font-weight:800}
+.tile .v{font-size:31px;line-height:1.12;margin-top:9px;font-weight:800;letter-spacing:-.9px}
+.tile .s{font-size:10px;margin-top:5px;color:#8795a2}
+.tile .sw{width:8px;height:8px}
+.grid{gap:17px}
+.sec{
+ padding:19px 20px;border-radius:16px;background:#fff;
+ box-shadow:0 3px 8px rgba(23,51,72,.02),0 10px 25px rgba(23,51,72,.035);
+}
+.sec h2{font-size:14px;font-weight:800;letter-spacing:-.15px}
+.sec .hint{font-size:11px;color:#82919e;margin-top:3px;margin-bottom:15px}
+.mix{height:22px;border-radius:7px;margin:12px 0 15px}
+.mix i{border-radius:3px;font-size:10px}
+.legend{gap:10px 18px;font-size:11px}
+.legend .sw{width:9px;height:9px;border-radius:3px}
+.hrow{padding:6px 0;font-size:11px}
+.htrack{height:11px;border-radius:10px;background:#eef2f4;overflow:hidden}
+.htrack i{border-radius:10px!important}
+.hval{font-weight:700;color:#344b5d}
+.hval span{font-weight:400}
+svg.chart{overflow:visible}
+svg.chart text{font-size:10px}
+svg.chart line{stroke:#e8eef2;stroke-dasharray:3 4}
+svg.chart rect.b{rx:5;ry:5}
+.tools{gap:10px}
+.tools input{min-height:40px}
+.scroll{border:1px solid #e5ebef;border-radius:12px;background:#fff;overflow:auto}
+table{font-size:11px}
+th{
+ padding:12px 11px;background:#f3f7f9;color:#607384;
+ font-size:9px;letter-spacing:.65px;border-bottom:1px solid #e4ebef;
+}
+td{padding:11px;border-bottom:1px solid #edf1f4;color:#344b5d}
+tbody tr{transition:background .14s ease}
+tbody tr:hover{background:#f4faf9}
+.st{padding:4px 9px;border:1px solid rgba(130,150,165,.13);font-size:10px;font-weight:700}
+.st::before{width:7px;height:7px}
+.rb i{height:7px;border-radius:8px}
+.more{margin-top:15px}
+.more .btn,.btn{transition:all .16s ease}
+.btiles{gap:14px}
+.btile{
+ position:relative;overflow:hidden;padding:18px 19px;border-radius:16px;
+ background:linear-gradient(145deg,#fff,#fbfdfe);
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+.btile:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(23,51,72,.07)}
+.btile .l{font-size:11px;font-weight:700;color:#738596}
+.btile .v{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-top:8px}
+.sub3{font-size:13px;font-weight:800;color:#31495c}
+.astat{font-size:11px}
+.divd{border-color:#e8eef2}
+.reg{border-radius:12px}
+.reg thead th{background:#f3f7f9}
+.foot{font-size:10px;color:#8a98a4}
+.sheet{border-radius:18px;padding:23px;box-shadow:0 24px 70px rgba(18,42,60,.24)}
+.sheet input{border-radius:10px;border-color:#dfe7ec}
+.sheet .plat{border-radius:12px}
+#tip{border-radius:10px;box-shadow:0 10px 25px rgba(15,35,50,.2)}
+#msg{border-radius:11px}
+@media(max-width:760px){
+ .wrap{padding:14px 0 32px;gap:13px}
+ .top{padding:17px;border-radius:16px}
+ .top h1{font-size:23px}
+ .top .actions{gap:7px}
+ .top .btn{padding:9px 11px}
+ .filters{padding:13px;border-radius:14px}
+ .tile{min-height:102px;padding:14px}
+ .tile .v{font-size:27px}
+ .sec{padding:16px;border-radius:14px}
+ .tabs{width:100%}
+ .tab{padding:10px 13px}
+}
+@media(max-width:420px){
+ body{padding-left:11px;padding-right:11px}
+ .top .brand{flex-direction:row;align-items:center}
+ .logo img{height:38px}
+ .top h1{font-size:20px}
+ .top .actions .btn{flex:1 1 42%}
+ .tile .l{font-size:9px}
+ .tile .v{font-size:24px}
+}
+@media(hover:none){.tile:hover,.btile:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+/* KPI/data-box accent strip moved from the left edge to the top edge */
+.tile{border-inline-start:1px solid #e1e9ee;padding-top:22px}
+.tile::before{inset-inline-start:0;inset-inline-end:0;top:0;bottom:auto;width:auto;height:5px;border-radius:4px 4px 0 0}
+.sitet th.c,.sitet td.c{text-align:center}
 </style>
 
 </head><body>
@@ -336,7 +525,7 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  iosS:['Open this link in Safari.','Tap the Share button (the square with an arrow).','Scroll down and tap Add to Home Screen.','Tap Add.'],
  andS:['Open this link in Chrome.','Tap the menu button (three dots).','Tap Install app or Add to Home screen.','Tap Install or Add.'],
  instN:'The icon opens the live dashboard, so you always see the latest data.',loading:'Loading the equipment list…',loadFail:'The equipment data could not be loaded.',expFail:'Saving the file is not available here.',
- tabs:{overview:'Overview',breakdowns:'Breakdown equipment',fleet:'Fleet',equipment:'Equipment',rent:'Rent KPIs'},
+ tabs:{overview:'Overview',breakdowns:'Breakdown equipment',fleet:'Fleet',equipment:'Equipment',rent:'Rent Detail'},
  fArea:'Area',fSector:'Sector',fType:'Equipment type',fStatus:'Status',all:'All',reset:'Reset filters',showing:'{a} of {b} units',
  g:{W:'Working',B:'Breakdown',X:'Accident / incident',T:'Stolen',R:'Ready',S:'Standby / idle',SALE:'Under approval for sale'},
  st:{'WORKING':'Working','BREAKDOWN':'Breakdown','UNDER APPROVAL FOR SALE':'Under approval for sale','READY':'Ready','STANDBY':'Standby','IDLE':'Idle','ACCIDENT':'Accident','INCIDENT':'Incident','STOLEN':'Stolen'},
@@ -357,7 +546,7 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  bhead:{sno:'S.No.',code:'Code',ext:'Ext',desc:'Description',man:'Manufacturer',model:'Model',year:'Year',rep:'Repair type',bt:'Breakdown type',prob:'Repair problem',st:'Status',date:'In date',days:'Delay days',cat:'Delay category',sub:'Sub area',site:'Site'},
  noRent:'No rent data has been loaded.',cur:'SAR',rTotal:'Total rent',rUnits:'Rented equipment',rLines:'{a} rental lines',rAvg:'Average rent per unit',rAvgS:'{c} per unit in the period',rUtil:'Utilisation',rUtilS:'Working + overtime hours ÷ all recorded hours',rMaint:'Maintenance downtime',rMaintS:'{h} hours in maintenance',rZero:'Lines with no rent',rZeroS:'{p} of rental lines',
  rMix:'Hours mix',rMixH:'Share of all recorded hours by type',rh:{wh:'Working hours',ot:'Overtime',sb:'Stand-by',nop:'No operator',mt:'Maintenance'},
- rArea:'Rent by area',rAreaH:'Sorted by rent ({c}). Utilisation = working + overtime hours ÷ all hours.',rcArea:'Area',rcRent:'Rent',rcShare:'Share',rcUnits:'Units',rcAvg:'Avg / unit',rcMt:'Maintenance',
+ rArea:'Rent by area',rAreaH:'Sorted by rent ({c}). Utilisation = working + overtime hours ÷ all hours.',rcArea:'Area',rcRent:'Rent',rcShare:'Share',rcUnits:'Units',rcIdle:'S-By+No-Op',rcMt:'Maintenance',
  rSector:'Rent by sector',rSectorH:'Share of the total rent',rType:'Rent by equipment type',rTypeH:'Top 12 by rent',rProj:'Top projects by rent',rProjH:'Top 10 by rent',rMonth:'Rent by month',rReg:'Rent detail register',searchR:'Search area, project, code or equipment',
  rhead:{area:'Area',sector:'Sector',pcode:'Project code',pname:'Project',code:'Code',ext:'Ext',name:'Equipment',per:'Month',price:'Daily price',wh:'Working h',ot:'Overtime h',sb:'Stand-by h',nop:'No operator h',mt:'Maintenance h',total:'Total'},
  rf:{area:'Area',sector:'Sector',proj:'Project',type:'Equipment type',month:'Month',bill:'Billing'},billT:{bill:'With rent',zero:'No rent'},showingR:'{a} of {b} rental lines',
@@ -370,7 +559,7 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  iosS:['افتح هذا الرابط في متصفح سفاري.','اضغط زر المشاركة (المربع الذي يخرج منه سهم).','مرر للأسفل واضغط «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة».'],
  andS:['افتح هذا الرابط في متصفح كروم.','اضغط زر القائمة (ثلاث نقاط).','اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','اضغط «تثبيت» أو «إضافة».'],
  instN:'تفتح الأيقونة اللوحة المباشرة، فترى دائماً آخر البيانات.',loading:'جارٍ تحميل قائمة المعدات…',loadFail:'تعذر تحميل بيانات المعدات.',expFail:'حفظ الملف غير متاح هنا.',
- tabs:{overview:'نظرة عامة',breakdowns:'المعدات المعطلة',fleet:'الأسطول',equipment:'المعدات',rent:'مؤشرات الإيجار'},
+ tabs:{overview:'نظرة عامة',breakdowns:'المعدات المعطلة',fleet:'الأسطول',equipment:'المعدات',rent:'تفاصيل الإيجار'},
  fArea:'المنطقة',fSector:'القطاع',fType:'نوع المعدة',fStatus:'الحالة',all:'الكل',reset:'إعادة ضبط الفلاتر',showing:'{a} من {b} معدة',
  g:{W:'تعمل',B:'عطل',X:'حادث / واقعة',T:'مسروقة',R:'جاهزة',S:'احتياط / متوقفة',SALE:'قيد الموافقة للبيع'},
  st:{'WORKING':'تعمل','BREAKDOWN':'عطل','UNDER APPROVAL FOR SALE':'قيد الموافقة للبيع','READY':'جاهزة','STANDBY':'احتياط','IDLE':'متوقفة','ACCIDENT':'حادث','INCIDENT':'واقعة','STOLEN':'مسروقة'},
@@ -391,7 +580,7 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  bhead:{sno:'م',code:'الكود',ext:'الامتداد',desc:'الوصف',man:'الشركة',model:'الموديل',year:'السنة',rep:'نوع الإصلاح',bt:'نوع العطل',prob:'مشكلة الإصلاح',st:'الحالة',date:'تاريخ الدخول',days:'أيام التأخير',cat:'فئة التأخير',sub:'المنطقة الفرعية',site:'الموقع'},
  noRent:'لم يتم تحميل بيانات الإيجار.',cur:'ر.س',rTotal:'إجمالي الإيجار',rUnits:'المعدات المؤجرة',rLines:'{a} سطر إيجار',rAvg:'متوسط الإيجار للمعدة',rAvgS:'{c} للمعدة في الفترة',rUtil:'نسبة التشغيل',rUtilS:'ساعات العمل + الإضافي ÷ كل الساعات المسجلة',rMaint:'التوقف للصيانة',rMaintS:'{h} ساعة صيانة',rZero:'أسطر بدون إيجار',rZeroS:'{p} من أسطر الإيجار',
  rMix:'توزيع الساعات',rMixH:'حصة كل نوع من إجمالي الساعات المسجلة',rh:{wh:'ساعات العمل',ot:'الإضافي',sb:'الانتظار',nop:'بدون مشغل',mt:'الصيانة'},
- rArea:'الإيجار حسب المنطقة',rAreaH:'مرتبة حسب الإيجار ({c}). نسبة التشغيل = ساعات العمل + الإضافي ÷ كل الساعات.',rcArea:'المنطقة',rcRent:'الإيجار',rcShare:'الحصة',rcUnits:'المعدات',rcAvg:'متوسط/معدة',rcMt:'الصيانة',
+ rArea:'الإيجار حسب المنطقة',rAreaH:'مرتبة حسب الإيجار ({c}). نسبة التشغيل = ساعات العمل + الإضافي ÷ كل الساعات.',rcArea:'المنطقة',rcRent:'الإيجار',rcShare:'الحصة',rcUnits:'المعدات',rcIdle:'انتظار+بدون مشغل',rcMt:'الصيانة',
  rSector:'الإيجار حسب القطاع',rSectorH:'الحصة من إجمالي الإيجار',rType:'الإيجار حسب نوع المعدة',rTypeH:'أعلى 12 حسب الإيجار',rProj:'أعلى المشاريع إيجارًا',rProjH:'أعلى 10 حسب الإيجار',rMonth:'الإيجار حسب الشهر',rReg:'سجل تفاصيل الإيجار',searchR:'ابحث بالمنطقة أو المشروع أو الكود أو المعدة',
  rhead:{area:'المنطقة',sector:'القطاع',pcode:'كود المشروع',pname:'المشروع',code:'الكود',ext:'الامتداد',name:'المعدة',per:'الشهر',price:'السعر اليومي',wh:'ساعات العمل',ot:'ساعات إضافية',sb:'ساعات انتظار',nop:'بدون مشغل',mt:'ساعات صيانة',total:'الإجمالي'},
  rf:{area:'المنطقة',sector:'القطاع',proj:'المشروع',type:'نوع المعدة',month:'الشهر',bill:'الفوترة'},billT:{bill:'بإيجار',zero:'بدون إيجار'},showingR:'{a} من {b} سطر إيجار',
@@ -654,18 +843,17 @@ function viewRent(){
   d.forEach(function(r){tot+=r.total;RH.forEach(function(k){hh[k]+=r[k]});codes[r.code]=1;if(!r.total)zero++;pers[r.per]=1});
   var units=Object.keys(codes).length,hall=RH.reduce(function(a,k){return a+hh[k]},0),util=pct(hh.wh+hh.ot,hall),mtp=pct(hh.mt,hall),pl=Object.keys(pers).sort();
   var cur=t('cur'),pLab=pl.length===1?monthLab(+pl[0]):(pl.length?monthLab(+pl[0],1)+' – '+monthLab(+pl[pl.length-1],1):'');
-  var tiles='<div class="tiles">'+tile(t('rTotal'),fmtM(tot),esc(cur+' '+fmt(tot)),null,'brand')+tile(t('rUnits'),fmt(units),esc(t('rLines',{a:fmt(n)})),null,'W')+
-    tile(t('rAvg'),fmt(units?Math.round(tot/units):0),esc(t('rAvgS',{c:cur})),null,'SALE')+tile(t('rUtil'),p1(util),esc(t('rUtilS')),null,'R')+
-    tile(t('rMaint'),p1(mtp),esc(t('rMaintS',{h:fmt(hh.mt)})),null,'B')+tile(t('rZero'),fmt(zero),esc(t('rZeroS',{p:p1(pct(zero,n))})),null,'X')+'</div>';
+  var tiles='<div class="tiles t4">'+tile(t('rTotal'),fmtM(tot),esc(cur+' '+fmt(tot)),null,'brand')+tile(t('rUnits'),fmt(units),esc(t('rLines',{a:fmt(n)})),null,'W')+
+    tile(t('rUtil'),p1(util),esc(t('rUtilS')),null,'R')+tile(t('rMaint'),p1(mtp),esc(t('rMaintS',{h:fmt(hh.mt)})),null,'B')+'</div>';
   /* hours mix */
   var mix='<div class="mix" role="img" aria-label="'+esc(t('rMix'))+'">'+RH.filter(function(k){return hh[k]}).map(function(k){var w=pct(hh[k],hall);return '<i style="width:'+w+'%;background:'+RHC[k]+'" data-tip="'+esc(L[S.lang].rh[k]+'\n'+fmt(hh[k])+' h · '+p1(w))+'">'+(w>=8?p1(w):'')+'</i>'}).join('')+'</div>';
   var leg='<div class="legend">'+RH.map(function(k){return '<div style="--c:'+RHC[k]+'"><i class="sw"></i><span class="nm">'+esc(L[S.lang].rh[k])+'</span><b>'+fmt(hh[k])+'</b><span class="pc">'+p1(pct(hh[k],hall))+'</span></div>'}).join('')+'</div>';
   /* area KPI table */
-  var am={};d.forEach(function(r){var o=am[r.areaK]||(am[r.areaK]={k:r.area||'—',t:0,u:{},wh:0,ot:0,hall:0,mt:0,lines:0});o.t+=r.total;o.u[r.code]=1;o.wh+=r.wh;o.ot+=r.ot;o.mt+=r.mt;o.lines++;o.hall+=r.wh+r.ot+r.sb+r.nop+r.mt});
+  var am={};d.forEach(function(r){var o=am[r.areaK]||(am[r.areaK]={k:r.area||'—',t:0,u:{},wh:0,ot:0,hall:0,mt:0,lines:0,idle:0});o.idle+=r.sb+r.nop;o.t+=r.total;o.u[r.code]=1;o.wh+=r.wh;o.ot+=r.ot;o.mt+=r.mt;o.lines++;o.hall+=r.wh+r.ot+r.sb+r.nop+r.mt});
   var areas=Object.keys(am).map(function(k){return am[k]}).sort(byT),amax=areas.length?Math.max(areas[0].t,1):1;
   var ab=areas.map(function(o){var u=Object.keys(o.u).length,tip=o.k+'\n'+cur+' '+fmt(o.t)+' · '+p1(pct(o.t,tot));
-    return '<tr><td><b dir="auto">'+esc(o.k)+'</b></td><td class="bar"><div class="htrack"><i style="width:'+(100*o.t/amax)+'%;--c:var(--c-W)" data-tip="'+esc(tip)+'"></i></div></td><td class="n"><b>'+fmt(o.t)+'</b></td><td class="n">'+p1(pct(o.t,tot))+'</td><td class="n">'+fmt(u)+'</td><td class="n">'+fmt(u?Math.round(o.t/u):0)+'</td><td class="n">'+p1(pct(o.wh+o.ot,o.hall))+'</td><td class="n">'+p1(pct(o.mt,o.hall))+'</td></tr>'}).join('');
-  var c3=card('span2',t('rArea'),t('rAreaH',{c:cur}),areas.length?'<div class="scroll"><table class="sitet"><thead><tr><th>'+esc(t('rcArea'))+'</th><th></th><th class="n">'+esc(t('rcRent'))+'</th><th class="n">'+esc(t('rcShare'))+'</th><th class="n">'+esc(t('rcUnits'))+'</th><th class="n">'+esc(t('rcAvg'))+'</th><th class="n">'+esc(t('rUtil'))+'</th><th class="n">'+esc(t('rcMt'))+'</th></tr></thead><tbody>'+ab+'</tbody></table></div>':'<div class="empty">'+esc(t('none'))+'</div>');
+    return '<tr><td><b dir="auto">'+esc(o.k)+'</b></td><td class="bar"><div class="htrack"><i style="width:'+(100*o.t/amax)+'%;--c:var(--c-W)" data-tip="'+esc(tip)+'"></i></div></td><td class="n"><b>'+fmt(o.t)+'</b></td><td class="n">'+p1(pct(o.t,tot))+'</td><td class="n">'+fmt(u)+'</td><td class="n">'+p1(pct(o.wh+o.ot,o.hall))+'</td><td class="n">'+p1(pct(o.mt,o.hall))+'</td><td class="c">'+p1(pct(o.idle,o.hall))+'</td></tr>'}).join('');
+  var c3=card('span2',t('rArea'),t('rAreaH',{c:cur}),areas.length?'<div class="scroll"><table class="sitet"><thead><tr><th>'+esc(t('rcArea'))+'</th><th></th><th class="n">'+esc(t('rcRent'))+'</th><th class="n">'+esc(t('rcShare'))+'</th><th class="n">'+esc(t('rcUnits'))+'</th><th class="n">'+esc(t('rUtil'))+'</th><th class="n">'+esc(t('rcMt'))+'</th><th class="c">'+esc(t('rcIdle'))+'</th></tr></thead><tbody>'+ab+'</tbody></table></div>':'<div class="empty">'+esc(t('none'))+'</div>');
   /* ranked bars */
   function rank(kf,lf,limit,tipx){
     var m={};d.forEach(function(r){var k=kf(r),o=m[k]||(m[k]={k:lf(r),t:0,u:{}});o.t+=r.total;o.u[r.code]=1});
