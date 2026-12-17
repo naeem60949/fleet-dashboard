@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a5a32">
+<meta name="theme-color" content="#193b56">
 <meta name="description" content="Live equipment status, breakdowns and fleet overview.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -464,6 +464,16 @@ tbody tr:hover{background:#f4faf9}
 .tile{border-inline-start:1px solid #e1e9ee;padding-top:22px}
 .tile::before{inset-inline-start:0;inset-inline-end:0;top:0;bottom:auto;width:auto;height:5px;border-radius:4px 4px 0 0}
 .sitet th.c,.sitet td.c{text-align:center}
+.perf{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.prow{display:grid;grid-template-columns:118px minmax(0,1fr) 52px;align-items:center;gap:10px}
+.pn{font-size:11px;font-weight:700;color:#344b5d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mix.pm{height:20px;margin:0;border-radius:6px}
+.mix.pm i{font-size:10px}
+.pu{font-size:12px;text-align:end;color:var(--ink);font-variant-numeric:tabular-nums}
+.pe{font-size:11px;color:var(--muted);font-style:normal;padding-inline:6px}
+.legend.pl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px}
+.legend.pl .sw{display:inline-block;width:9px;height:9px;border-radius:3px}
+@media(max-width:560px){.prow{grid-template-columns:92px minmax(0,1fr) 46px}}
 </style>
 
 </head><body>
@@ -544,10 +554,10 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  bl:{N:'Normal breakdown',A:'Accident',I:'Incident'},rg:{UR:'Under repair / inspection',WP:'Waiting for parts / PO',WR:'Waiting for repair',OS:'Sent outside / agency',SELL:'Offer to sell',OTH:'Other'},
  bf:{site:'Site',rep:'Repair type',type:'Equipment type',bt:'Breakdown type',cat:'Delay category'},repT:{ws:'In workshop',out:'Outside repair'},catT:{over:'Over 60 days',up:'Up to 60 days'},showingB:'{a} of {b} breakdowns',
  bhead:{sno:'S.No.',code:'Code',ext:'Ext',desc:'Description',man:'Manufacturer',model:'Model',year:'Year',rep:'Repair type',bt:'Breakdown type',prob:'Repair problem',st:'Status',date:'In date',days:'Delay days',cat:'Delay category',sub:'Sub area',site:'Site'},
- noRent:'No rent data has been loaded.',cur:'SAR',rTotal:'Total rent',rUnits:'Rented equipment',rLines:'{a} rental lines',rAvg:'Average rent per unit',rAvgS:'{c} per unit in the period',rUtil:'Utilisation',rUtilS:'Working + overtime hours ÷ all recorded hours',rMaint:'Maintenance downtime',rMaintS:'{h} hours in maintenance',rZero:'Lines with no rent',rZeroS:'{p} of rental lines',
+ noRent:'No rent data has been loaded.',instFile:'Installing only works from the hosted website link (https), not from a file saved on your computer. Open your dashboard link first, then use Install app.',cur:'SAR',rTotal:'Total rent',rUnits:'Rented equipment',rLines:'{a} rental lines',rAvg:'Average rent per unit',rAvgS:'{c} per unit in the period',rUtil:'Utilisation',rUtilS:'Working + overtime hours ÷ all recorded hours',rMaint:'Maintenance downtime',rMaintS:'{h} hours in maintenance',rZero:'Lines with no rent',rZeroS:'{p} of rental lines',
  rMix:'Hours mix',rMixH:'Share of all recorded hours by type',rh:{wh:'Working hours',ot:'Overtime',sb:'Stand-by',nop:'No operator',mt:'Maintenance'},
  rArea:'Rent by area',rAreaH:'Sorted by rent ({c}). Utilisation = working + overtime hours ÷ all hours.',rcArea:'Area',rcRent:'Rent',rcShare:'Share',rcUnits:'Units',rcIdle:'S-By+No-Op',rcMt:'Maintenance',
- rSector:'Rent by sector',rSectorH:'Share of the total rent',rType:'Rent by equipment type',rTypeH:'Top 12 by rent',rProj:'Top projects by rent',rProjH:'Top 10 by rent',rMonth:'Rent by month',rReg:'Rent detail register',searchR:'Search area, project, code or equipment',
+ rPerf:'Performance by equipment type',rPerfH:'Share of recorded hours per type. The value on the right is utilisation (working + overtime).',rSector:'Rent by sector',rSectorH:'Share of the total rent',rType:'Rent by equipment type',rTypeH:'Top 12 by rent',rProj:'Top projects by rent',rProjH:'Top 10 by rent',rMonth:'Rent by month',rReg:'Rent detail register',searchR:'Search area, project, code or equipment',
  rhead:{area:'Area',sector:'Sector',pcode:'Project code',pname:'Project',code:'Code',ext:'Ext',name:'Equipment',per:'Month',price:'Daily price',wh:'Working h',ot:'Overtime h',sb:'Stand-by h',nop:'No operator h',mt:'Maintenance h',total:'Total'},
  rf:{area:'Area',sector:'Sector',proj:'Project',type:'Equipment type',month:'Month',bill:'Billing'},billT:{bill:'With rent',zero:'No rent'},showingR:'{a} of {b} rental lines',
  footR:'Source: Rent Detail sheet of the Active Equipment List dated {d}. Rent is the Total column as recorded in the sheet (SAR). Utilisation = (working + overtime hours) ÷ all recorded hours.',
@@ -578,10 +588,10 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  bl:{N:'عطل عادي',A:'حادث',I:'واقعة'},rg:{UR:'قيد الإصلاح / الفحص',WP:'بانتظار قطع غيار / أمر شراء',WR:'بانتظار الإصلاح',OS:'مرسلة للخارج / الوكيل',SELL:'عرض للبيع',OTH:'أخرى'},
  bf:{site:'الموقع',rep:'نوع الإصلاح',type:'نوع المعدة',bt:'نوع العطل',cat:'فئة التأخير'},repT:{ws:'في الورشة',out:'إصلاح خارجي'},catT:{over:'أكثر من 60 يوماً',up:'حتى 60 يوماً'},showingB:'{a} من {b} عطل',
  bhead:{sno:'م',code:'الكود',ext:'الامتداد',desc:'الوصف',man:'الشركة',model:'الموديل',year:'السنة',rep:'نوع الإصلاح',bt:'نوع العطل',prob:'مشكلة الإصلاح',st:'الحالة',date:'تاريخ الدخول',days:'أيام التأخير',cat:'فئة التأخير',sub:'المنطقة الفرعية',site:'الموقع'},
- noRent:'لم يتم تحميل بيانات الإيجار.',cur:'ر.س',rTotal:'إجمالي الإيجار',rUnits:'المعدات المؤجرة',rLines:'{a} سطر إيجار',rAvg:'متوسط الإيجار للمعدة',rAvgS:'{c} للمعدة في الفترة',rUtil:'نسبة التشغيل',rUtilS:'ساعات العمل + الإضافي ÷ كل الساعات المسجلة',rMaint:'التوقف للصيانة',rMaintS:'{h} ساعة صيانة',rZero:'أسطر بدون إيجار',rZeroS:'{p} من أسطر الإيجار',
+ noRent:'لم يتم تحميل بيانات الإيجار.',instFile:'التثبيت يعمل فقط من رابط الموقع المستضاف (https) وليس من ملف محفوظ على الجهاز. افتح رابط لوحتك أولاً ثم اضغط تثبيت التطبيق.',cur:'ر.س',rTotal:'إجمالي الإيجار',rUnits:'المعدات المؤجرة',rLines:'{a} سطر إيجار',rAvg:'متوسط الإيجار للمعدة',rAvgS:'{c} للمعدة في الفترة',rUtil:'نسبة التشغيل',rUtilS:'ساعات العمل + الإضافي ÷ كل الساعات المسجلة',rMaint:'التوقف للصيانة',rMaintS:'{h} ساعة صيانة',rZero:'أسطر بدون إيجار',rZeroS:'{p} من أسطر الإيجار',
  rMix:'توزيع الساعات',rMixH:'حصة كل نوع من إجمالي الساعات المسجلة',rh:{wh:'ساعات العمل',ot:'الإضافي',sb:'الانتظار',nop:'بدون مشغل',mt:'الصيانة'},
  rArea:'الإيجار حسب المنطقة',rAreaH:'مرتبة حسب الإيجار ({c}). نسبة التشغيل = ساعات العمل + الإضافي ÷ كل الساعات.',rcArea:'المنطقة',rcRent:'الإيجار',rcShare:'الحصة',rcUnits:'المعدات',rcIdle:'انتظار+بدون مشغل',rcMt:'الصيانة',
- rSector:'الإيجار حسب القطاع',rSectorH:'الحصة من إجمالي الإيجار',rType:'الإيجار حسب نوع المعدة',rTypeH:'أعلى 12 حسب الإيجار',rProj:'أعلى المشاريع إيجارًا',rProjH:'أعلى 10 حسب الإيجار',rMonth:'الإيجار حسب الشهر',rReg:'سجل تفاصيل الإيجار',searchR:'ابحث بالمنطقة أو المشروع أو الكود أو المعدة',
+ rPerf:'الأداء حسب نوع المعدة',rPerfH:'حصة الساعات المسجلة لكل نوع. القيمة على اليمين هي نسبة التشغيل (العمل + الإضافي).',rSector:'الإيجار حسب القطاع',rSectorH:'الحصة من إجمالي الإيجار',rType:'الإيجار حسب نوع المعدة',rTypeH:'أعلى 12 حسب الإيجار',rProj:'أعلى المشاريع إيجارًا',rProjH:'أعلى 10 حسب الإيجار',rMonth:'الإيجار حسب الشهر',rReg:'سجل تفاصيل الإيجار',searchR:'ابحث بالمنطقة أو المشروع أو الكود أو المعدة',
  rhead:{area:'المنطقة',sector:'القطاع',pcode:'كود المشروع',pname:'المشروع',code:'الكود',ext:'الامتداد',name:'المعدة',per:'الشهر',price:'السعر اليومي',wh:'ساعات العمل',ot:'ساعات إضافية',sb:'ساعات انتظار',nop:'بدون مشغل',mt:'ساعات صيانة',total:'الإجمالي'},
  rf:{area:'المنطقة',sector:'القطاع',proj:'المشروع',type:'نوع المعدة',month:'الشهر',bill:'الفوترة'},billT:{bill:'بإيجار',zero:'بدون إيجار'},showingR:'{a} من {b} سطر إيجار',
  footR:'المصدر: ورقة Rent Detail في قائمة المعدات النشطة بتاريخ {d}. الإيجار هو عمود الإجمالي كما هو مسجل في الورقة (ريال). نسبة التشغيل = (ساعات العمل + الإضافي) ÷ كل الساعات المسجلة.',
@@ -860,7 +870,13 @@ function viewRent(){
     var a=Object.keys(m).map(function(k){return m[k]}).sort(byT).slice(0,limit),mx=a.length?Math.max(a[0].t,1):1;
     return sbars(a.map(function(o){return {k:o.k,t:o.t,sub:p1(pct(o.t,tot)),segs:[{c:'var(--c-W)',n:o.t}],tip:o.k+'\n'+cur+' '+fmt(o.t)+' · '+p1(pct(o.t,tot))+'\n'+fmt(Object.keys(o.u).length)+' '+t('units')}}),mx,'');
   }
-  var c4=card('',t('rSector'),t('rSectorH'),rank(function(r){return r.sectorK},function(r){return r.sector||'—'},20));
+  var PERF=['MOBILE CRANE','VIBRATOR ROLLER','EXCAVATOR','MOTOR GRADER','WHEEL LOADER','BULLDOZER','PAVER MACHINE','BOOM TRUCK','WATER TANKER','DIESEL TANKER','DUMP TRUCK','TRAILER HEAD'],pm={};
+  PERF.forEach(function(k){pm[k]={wh:0,ot:0,sb:0,nop:0,mt:0,h:0}});
+  d.forEach(function(r){var o=pm[r.nameK];if(o){RH.forEach(function(k){o[k]+=r[k];o.h+=r[k]})}});
+  var prow=PERF.map(function(k){var o=pm[k],segs=RH.filter(function(h){return o[h]>0}).map(function(h){var w=pct(o[h],o.h);return '<i style="width:'+w+'%;background:'+RHC[h]+'" data-tip="'+esc(k+'\n'+L[S.lang].rh[h]+': '+fmt(o[h])+' h · '+p1(w))+'">'+(w>=11?Math.round(w)+'%':'')+'</i>'}).join('');
+    return '<div class="prow"><span class="pn" title="'+esc(k)+'">'+esc(k)+'</span><div class="mix pm">'+(segs||'<em class="pe">'+esc(t('none'))+'</em>')+'</div><b class="pu">'+(o.h?p1(pct(o.wh+o.ot,o.h)):'—')+'</b></div>'}).join('');
+  var pleg='<div class="legend pl">'+RH.map(function(k){return '<div style="--c:'+RHC[k]+'"><i class="sw" style="background:'+RHC[k]+'"></i><span class="nm">'+esc(L[S.lang].rh[k])+'</span></div>'}).join('')+'</div>';
+  var c4=card('',t('rPerf'),t('rPerfH'),pleg+'<div class="perf">'+prow+'</div>');
   var c5=card('',t('rType'),t('rTypeH'),rank(function(r){return r.nameK},function(r){return r.nameK||'—'},12));
   var c6=card('span2',t('rProj'),t('rProjH'),rank(function(r){return r.pcode},function(r){return (r.pcode||'—')+(r.pname?' · '+r.pname:'')},10));
   var c7=pl.length>1?card('span2',t('rMonth'),'',rank(function(r){return r.per},function(r){return monthLab(r.per)},24)):'';
@@ -933,7 +949,7 @@ function drawHead(){
   document.title=t('title');$('#title').textContent=t('title');
   var d=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(LIST+'T00:00:00Z'));
   $('#sub').textContent=t('asof')+' '+d+' · '+fmt(S.rows.length)+' '+t('units');
-  $('#bLang').textContent=t('lang');$('#bExport').textContent=t('exp');var bi=$('#bInstall');bi.textContent=t('inst');bi.hidden=location.protocol==='file:'||isStandalone();
+  $('#bLang').textContent=t('lang');$('#bExport').textContent=t('exp');var bi=$('#bInstall');bi.textContent=t('inst');bi.hidden=isStandalone();
   var im=$('#bImport');im.textContent=t('imp');im.hidden=!S.editor;var lg=$('#bLogin');lg.textContent=S.editor?t('logout'):t('login');
   var lv=$('#live'),lt,lc;
   if(S.busy){lt=S.busy;lc='warn'}
@@ -998,7 +1014,7 @@ function openInstall(){
   var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   function plat(h,steps,on){return '<div class="plat'+(on?' on':'')+'"><h3>'+esc(h)+'</h3><ol>'+steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol></div>'}
   var a=plat(t('instIos'),L[S.lang].iosS,ios),b=plat(t('instAnd'),L[S.lang].andS,!ios);
-  $('#instT').textContent=t('instT');$('#instB').innerHTML='<div style="display:flex;flex-direction:column;gap:10px">'+(ios?a+b:b+a)+'</div>';
+  $('#instT').textContent=t('instT');$('#instB').innerHTML=(location.protocol==='file:'?'<p class="note" style="margin:0 0 10px;color:var(--warn-ink)">'+esc(t('instFile'))+'</p>':'')+'<div style="display:flex;flex-direction:column;gap:10px">'+(ios?a+b:b+a)+'</div>';
   $('#instN').textContent=t('instN');$('#instX').textContent=t('instClose');
   instOpener=document.activeElement;$('#inst').hidden=false;$('#instX').focus();
 }
